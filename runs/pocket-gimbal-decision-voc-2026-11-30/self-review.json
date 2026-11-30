@@ -1,0 +1,16 @@
+{
+  "scope": "品类产品优先级和概念验证",
+  "release_status": "conditional",
+  "checked_before_report": true,
+  "checks": [
+    "报告各页的评价百分比均按同型号全部有效评价复算。口径贯穿主题、痛点和实际场景。",
+    "每个指标的独立评价键、分子和分母经过程序校验。关键洞见各有原话与产品指引。",
+    "口碑提及与故障率区别已落到措辞。低频严重风险按后果进入复测。Luna 屏幕主题保留商品集中度限制。",
+    "次级渠道和不同分母的敏感性结果保留在原品类证据报告。价格为五个代表套装的官网显示快照。"
+  ],
+  "reviewed_inputs": {
+    "runs/taobao-voc-report-2026-11-30/prepared.jsonl": "d9df191fda12d2952f56752d0ae6564c86c2d824afc39f0d3bcf3d1f0831019d",
+    "runs/taobao-voc-report-2026-11-30/observations.jsonl": "64a94e80d5824fa460d387c1a4fbd87c9d1d1abaa103d09fd481e6bfc584ca81",
+    "runs/pocket-gimbal-category-voc-2026-11-30/market.json": "58a4721f9a9ecaf866fdc2116ad4e942d0513a6ab2ef53dde64beed73949c7d0"
+  }
+}

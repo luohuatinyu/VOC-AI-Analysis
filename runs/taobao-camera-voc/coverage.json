@@ -1,0 +1,53 @@
+[
+  {
+    "product": "DJI Osmo Pocket 3",
+    "effective_count": 2116,
+    "meets_target": true,
+    "fetched_rows": 4573,
+    "pages": 231,
+    "cross_listing_duplicates": 16,
+    "date_range": [
+      "2024-12-03",
+      "2026-11-29"
+    ],
+    "ratings": {
+      "good": 2116
+    },
+    "snapshot": "pocket3.json",
+    "recorded_page_cost_usd": "2.551500"
+  },
+  {
+    "product": "DJI Osmo Pocket 4",
+    "effective_count": 158,
+    "meets_target": false,
+    "fetched_rows": 440,
+    "pages": 31,
+    "cross_listing_duplicates": 0,
+    "date_range": [
+      "2026-06-30",
+      "2026-11-29"
+    ],
+    "ratings": {
+      "good": 158
+    },
+    "snapshot": "pocket4.json",
+    "recorded_page_cost_usd": "0.324000"
+  },
+  {
+    "product": "Insta360 Luna Ultra",
+    "effective_count": 345,
+    "meets_target": false,
+    "fetched_rows": 687,
+    "pages": 38,
+    "cross_listing_duplicates": 0,
+    "date_range": [
+      "2026-06-17",
+      "2026-11-29"
+    ],
+    "ratings": {
+      "good": 345
+    },
+    "snapshot": "luna-ultra.json",
+    "recorded_page_cost_usd": "0.459000"
+  }
+]

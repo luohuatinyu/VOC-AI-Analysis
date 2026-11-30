@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "pages": [
+    {
+      "id": "insights",
+      "order": 1,
+      "title": "VOC 关键洞见",
+      "purpose": "证据支持的发现及产品指引",
+      "file": "report.html"
+    },
+    {
+      "id": "experience",
+      "order": 2,
+      "title": "产品体验",
+      "purpose": "基本功、好评点、痛点及差异化信号",
+      "file": "experience.html"
+    },
+    {
+      "id": "audience",
+      "order": 3,
+      "title": "人群与场景",
+      "purpose": "有原话支撑的使用任务和目标人群",
+      "file": "audience.html"
+    },
+    {
+      "id": "market",
+      "order": 4,
+      "title": "价格与产品定义",
+      "purpose": "竞品配置、价格锚点和产品取舍",
+      "file": "market.html"
+    },
+    {
+      "id": "method",
+      "order": 5,
+      "title": "数据口径与证据",
+      "purpose": "分母、样本边界、复核和过程数据",
+      "file": "method.html"
+    }
+  ]
+}

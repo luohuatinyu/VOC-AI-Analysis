@@ -1,0 +1,73 @@
+{
+  "inputs": [
+    {
+      "file": "runs/taobao-camera-voc/pocket3.json",
+      "sha256": "d1b1de1dc59414c044033c6a34ba475c81c98f3058b5f04facb44ce0d0b118a0",
+      "input_rows": 2116,
+      "fetched": 4573
+    },
+    {
+      "file": "runs/taobao-camera-voc/pocket4.json",
+      "sha256": "f8a7efc095113d39510178b4d8d808de3820e7474fc1d1f1037d51d7b4a48e7b",
+      "input_rows": 158,
+      "fetched": 440
+    },
+    {
+      "file": "runs/taobao-camera-voc/luna-ultra.json",
+      "sha256": "39356ad89b72af40f96b9a53c143e026b1e19c27e1fa646cf3d37c4f02de1cea",
+      "input_rows": 345,
+      "fetched": 687
+    }
+  ],
+  "rules_version": "camera-zh-1.0",
+  "model": "本地规则批量提取，关键案例人工复核",
+  "decisions": {
+    "DJI Osmo Pocket 3": {
+      "accept": 1589,
+      "exclude": 515,
+      "review": 12
+    },
+    "DJI Osmo Pocket 4": {
+      "exclude": 32,
+      "accept": 121,
+      "review": 5
+    },
+    "Insta360 Luna Ultra": {
+      "exclude": 40,
+      "accept": 302,
+      "review": 3
+    }
+  },
+  "reasons": {
+    "DJI Osmo Pocket 3": {
+      "可定位的产品证据": 1589,
+      "未使用且无具体选购证据": 89,
+      "空泛或缺少可定位产品证据": 287,
+      "物流、价格或交易体验为主": 138,
+      "长段落跨评价复用，独立性待核对": 4,
+      "长文高度相似，独立性待核对": 4,
+      "宣传稿式长评，产品使用情境待复核": 1,
+      "多条评价复用异常固定表述": 1,
+      "正文主要评价附件": 1,
+      "混评 Pocket 系列和 Pocket 4P，无法归因到 Pocket 3": 1,
+      "引用列表，独立购后体验待复核": 1
+    },
+    "DJI Osmo Pocket 4": {
+      "未使用且无具体选购证据": 10,
+      "可定位的产品证据": 121,
+      "多条评价复用异常固定表述": 4,
+      "空泛或缺少可定位产品证据": 9,
+      "物流、价格或交易体验为主": 13,
+      "购机教程式长文，续航等体验缺乏具体使用上下文": 1
+    },
+    "Insta360 Luna Ultra": {
+      "未使用且无具体选购证据": 2,
+      "可定位的产品证据": 302,
+      "空泛或缺少可定位产品证据": 31,
+      "物流、价格或交易体验为主": 7,
+      "正文主要评价自拍杆配件": 1,
+      "追加正文混有全景相机及 FlowState 描述，归属待复核": 1,
+      "正文主要描述全景相机及隐形自拍杆，疑似串品": 1
+    }
+  }
+}

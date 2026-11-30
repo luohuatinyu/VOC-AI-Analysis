@@ -1,0 +1,30 @@
+[
+  {
+    "id": "F1",
+    "product": "Pocket 3",
+    "topic": "停录与文件保全",
+    "detail": "发帖者报告室内约 18°C、4K30、开启跟随时约 33 分钟停机，短暂休息后再次停机并丢失本段视频。发帖者另述在户外有风、外接电源条件下长录未遇到同样情况。条件变化较大。",
+    "url": "https://www.reddit.com/r/osmopocket/comments/17lfrvf/pocket_3_video_lost_when_overheating_indoor/"
+  },
+  {
+    "id": "F2",
+    "product": "Pocket 3",
+    "topic": "热感与是否影响拍摄",
+    "detail": "另一位用户报告 4K30/60 拍摄时云台附近摸起来热，但没有温度警告或停录。支持把热感与中断分开核查。",
+    "url": "https://www.reddit.com/r/osmopocket/comments/1vyqurs/op3_normal_operating_temperature/"
+  },
+  {
+    "id": "F3",
+    "product": "Pocket 4",
+    "topic": "工作现场快速上手",
+    "detail": "创作者把机器交给拍摄助手后，对方很快拍到了可用花絮。帖子下另有用户询问不会调色是否能用自动模式。区分实际体验与购前疑问。",
+    "url": "https://www.reddit.com/r/osmopocket/comments/1t8zqsa/pocket_4_is_a_powerhouse_glad_i_didnt_wait_for/"
+  },
+  {
+    "id": "F4",
+    "product": "Luna Ultra",
+    "topic": "远程监看与竖拍",
+    "detail": "论坛发帖者关注摘屏竖拍时机身与分离屏预览的尺寸和可读性。远程监看验收应包含横竖屏及实际构图任务。",
+    "url": "https://www.reddit.com/r/Insta360/comments/1v7iw9t/luna_ultra_detached_screen_makes_the_preview/"
+  }
+]

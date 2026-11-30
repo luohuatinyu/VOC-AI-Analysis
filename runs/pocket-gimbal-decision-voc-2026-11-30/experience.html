@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>口袋云台相机 VOC 报告</title><style>
+:root{color-scheme:light;--ink:#172b27;--muted:#526863;--rule:#cedcd6;
+  --forest:#154f42;--soft:#eef5f0;--paper:#fff;--amber:#b97523}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f4;color:var(--ink);
+  font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--forest);text-underline-offset:.18em}
+a:focus-visible{outline:2px solid var(--forest);outline-offset:3px}
+.frame{max-width:1180px;margin:0 auto;padding:0 40px}
+header{background:#143d34;color:#fff;padding:62px 0 26px}
+header h1{max-width:940px;margin:0;font-size:clamp(30px,5vw,50px);line-height:1.25;font-weight:680}
+header p{max-width:880px;margin:16px 0 22px;color:#d1e7dd}
+nav{display:flex;flex-wrap:wrap;gap:8px 23px;font-size:14px}
+nav a{color:#e5f5ec}
+main{padding:30px 0 48px}
+section{margin:0 0 36px;scroll-margin-top:20px}
+h2{font-size:25px;line-height:1.3;margin:0 0 16px}
+h3{font-size:17px;line-height:1.45;margin:0 0 12px}
+p{margin:0 0 13px}
+ul{margin:0;padding-left:1.3em}
+li+li{margin-top:6px}
+.panel{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:22px}
+.panel+.panel{margin-top:12px}
+.notes{margin-top:18px;background:#fff8ed;border-color:#e8d6bc}
+.notes h3{color:#72471c}
+.bands{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:12px;margin-bottom:18px}
+.bands h3{margin-bottom:5px}
+.count{font-size:27px;font-weight:650;font-variant-numeric:tabular-nums}
+.count small,.meta{font-size:13px;font-weight:400;color:var(--muted)}
+.track{display:flex;height:7px;overflow:hidden;border-radius:9px;background:#e7eeea;margin:8px 0 5px}
+.track span:nth-child(1){background:#29715c}
+.track span:nth-child(2){background:#9daea6}
+.track span:nth-child(3){background:var(--amber)}
+.table-frame{overflow:auto;border:1px solid var(--rule);border-radius:12px;background:#fff}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:11px 13px;text-align:left;vertical-align:top;border-bottom:1px solid #e3ede7}
+th{background:var(--soft);font-weight:630;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#fafcfb}
+.detail+.detail{margin-top:18px}
+.detail h3{margin-bottom:8px}
+.ref-list{display:grid;gap:8px;padding:0;list-style:none;margin-top:13px}
+.ref-list li{background:var(--soft);border-left:3px solid #6b9987;padding:8px 11px;margin:0;overflow-wrap:anywhere}
+.ref-list .meta{display:block;margin-top:3px}
+.test{padding-top:9px;border-top:1px solid var(--rule);color:var(--forest)}
+.test strong{margin-right:10px}
+.files{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;padding:0}
+.files li{margin:0}
+@media(max-width:670px){.frame{padding:0 18px}header{padding-top:35px}main{padding-top:22px}
+  .panel{padding:15px}th,td{padding:8px 10px}}
+@media print{body{background:#fff;font-size:10pt}header{padding:10px 0;background:#fff;color:var(--ink)}
+  header p{color:var(--muted);margin-bottom:0}.frame{max-width:none;padding:0}nav{display:none}
+  .panel,.detail h3{break-inside:avoid}h2,h3{break-after:avoid}thead{display:table-header-group}
+  .table-frame{overflow:visible}th,td{padding:5px 6px}section{margin-bottom:20px}}
+
+header{padding:42px 0 25px}
+.hero{max-width:940px;margin:15px 0;color:#e8f4ef;font-size:18px}
+.frame{max-width:1100px}
+.main-decision{font-size:19px;line-height:1.65}
+.decisions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.decisions .panel{margin:0;align-self:stretch}
+.decision-type{font-weight:650;color:#216253;margin-bottom:7px}
+table.metric th:first-child{width:24%}
+table.metric th{min-width:150px}
+table.metric td:first-child{font-weight:600}
+.pct{font-size:19px;font-weight:650;text-decoration:none}
+.measure small{display:inline-block;margin-left:6px;color:#536760;white-space:nowrap}
+.bar{height:7px;background:#e8efe9;border-radius:9px;margin-top:5px}
+.bar span{display:block;height:100%;border-radius:9px;background:#32745e}
+.risk .bar span{background:#a7612d}
+.note{font-size:14px;color:#526863;margin-top:9px}
+.more{padding:10px 14px}
+details{background:white;border:1px solid #cedcd6;border-radius:12px;margin-bottom:14px;padding:13px}
+summary{cursor:pointer;font-weight:600}
+.metric-source{scroll-margin-top:15px}
+.metric-source ul{margin-top:12px}
+.metric-source li{overflow-wrap:anywhere}
+nav a[aria-current=page]{border-bottom:2px solid #b4e7d3;font-weight:700;text-decoration:none}
+.pagination-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:24px 0 6px;padding-top:14px;border-top:1px solid #cedcd6}
+.pagination-nav a{color:#154f42}
+.page-position{color:#526863;font-size:14px}
+@media print{.bar span{print-color-adjust:exact}.decisions{display:block}.decisions .panel{margin-bottom:10px}}
+</style></head>
+<body><header><div class="frame"><h1>口袋云台相机 VOC 报告</h1><p class="hero">淘系 2,012 条有效评价｜Pocket 3、Pocket 4、Luna Ultra｜2026-11-30</p><nav aria-label="报告目录"><a href="report.html">VOC 关键洞见</a><a href="experience.html" aria-current="page">产品体验</a><a href="audience.html">人群与场景</a><a href="market.html">价格与产品定义</a><a href="method.html">数据口径与证据</a></nav></div></header>
+<main><div class="frame">
+<section id="experience"><h2>产品体验</h2><p>提及率为提及该主题的独立评价数 ÷ 该型号全部有效评价数。各页沿用同一分母。同一评价可提及多个主题，比例不相加。条形统一采用 0–100% 刻度。</p>
+<h3>基本功 · 正向提及率</h3><div class="table-frame"><table class="metric"><thead><tr><th scope='col'>主题</th><th scope='col'>Pocket 3<br><small>有效评价 1,589</small></th><th scope='col'>Pocket 4<br><small>有效评价 121</small></th><th scope='col'>Luna Ultra<br><small>有效评价 302</small></th></tr></thead><tbody><tr><th scope='row'>画质与色彩获好评</th><td class="measure"><a class="pct" href="evidence.html#m1-1">59.4%</a><small>944/1,589</small><div class="bar" aria-hidden="true"><span style="width:59.4%"></span></div></td><td class="measure"><a class="pct" href="evidence.html#m1-2">50.4%</a><small>61/121</small><div class="bar" aria-hidden="true"><span style="width:50.4%"></span></div></td><td class="measure"><a class="pct" href="evidence.html#m1-3">44.7%</a><small>135/302</small><div class="bar" aria-hidden="true"><span style="width:44.7%"></span></div></td></tr><tr><th scope='row'>便携与握持获好评</th><td class="measure"><a class="pct" href="evidence.html#m2-1">25.9%</a><small>412/1,589</small><div class="bar" aria-hidden="true"><span style="width:25.9%"></span></div></td><td class="measure"><a class="pct" href="evidence.html#m2-2">17.4%</a><small>21/121</small><div class="bar" aria-hidden="true"><span style="width:17.4%"></span></div></td><td class="measure"><a class="pct" href="evidence.html#m2-3">20.2%</a><small>61/302</small><div class="bar" aria-hidden="true"><span style="width:20.2%"></span></div></td></tr><tr><th scope='row'>走拍稳定获好评</th><td class="measure"><a class="pct" href="evidence.html#m3-1">11.0%</a><small>175/1,589</small><div class="bar" aria-hidden="true"><span style="width:11.0%"></span></div></td><td class="measure"><a class="pct" href="evidence.html#m3-2">34.7%</a><small>42/121</small><div class="bar" aria-hidden="true"><span style="width:34.7%"></span></div></td><td class="measure"><a class="pct" href="evidence.html#m3-3">16.9%</a><small>51/302</small><div class="bar" aria-hidden="true"><span style="width:16.9%"></span></div></td></tr><tr><th scope='row'>上手与开拍获好评</th><td class="measure"><a class="pct" href="evidence.html#m4-1">15.9%</a><small>252/1,589</small><div class="bar" aria-hidden="true"><span style="width:15.9%"></span></div></td><td class="measure"><a class="pct" href="evidence.html#m4-2">8.3%</a><small>10/121</small><div class="bar" aria-hidden="true"><span style="width:8.3%"></span></div></td><td class="measure"><a class="pct" href="evidence.html#m4-3">15.9%</a><small>48/302</small><div class="bar" aria-hidden="true"><span style="width:15.9%"></span></div></td></tr></tbody></table></div>
+<p class="note">同一主题跨三款都有提及，适合选为品类基本功。Pocket 4 样本较少，比例适合定位主题，不用于判定机型高低。</p>
+<h3>取舍 · 差异化好评与使用摩擦</h3><div class="table-frame"><table class="metric risk"><thead><tr><th scope='col'>主题</th><th scope='col'>Pocket 3<br><small>有效评价 1,589</small></th><th scope='col'>Pocket 4<br><small>有效评价 121</small></th><th scope='col'>Luna Ultra<br><small>有效评价 302</small></th></tr></thead><tbody><tr><th scope='row'>屏幕与构图获好评</th><td class="measure"><a class="pct" href="evidence.html#m5-1">3.5%</a><small>55/1,589</small><div class="bar" aria-hidden="true"><span style="width:3.5%"></span></div></td><td class="measure"><a class="pct" href="evidence.html#m5-2">0.0%</a><small>0/121</small><div class="bar" aria-hidden="true"><span style="width:0.0%"></span></div></td><td class="measure"><a class="pct" href="evidence.html#m5-3">13.9%</a><small>42/302</small><div class="bar" aria-hidden="true"><span style="width:13.9%"></span></div></td></tr><tr><th scope='row'>长焦与变焦获好评</th><td class="measure"><a class="pct" href="evidence.html#m6-1">0.4%</a><small>6/1,589</small><div class="bar" aria-hidden="true"><span style="width:0.4%"></span></div></td><td class="measure"><a class="pct" href="evidence.html#m6-2">5.8%</a><small>7/121</small><div class="bar" aria-hidden="true"><span style="width:5.8%"></span></div></td><td class="measure"><a class="pct" href="evidence.html#m6-3">8.3%</a><small>25/302</small><div class="bar" aria-hidden="true"><span style="width:8.3%"></span></div></td></tr><tr><th scope='row'>发热或烫手获负向提及</th><td class="measure"><a class="pct" href="evidence.html#m7-1">1.3%</a><small>21/1,589</small><div class="bar" aria-hidden="true"><span style="width:1.3%"></span></div></td><td class="measure"><a class="pct" href="evidence.html#m7-2">1.7%</a><small>2/121</small><div class="bar" aria-hidden="true"><span style="width:1.7%"></span></div></td><td class="measure"><a class="pct" href="evidence.html#m7-3">2.6%</a><small>8/302</small><div class="bar" aria-hidden="true"><span style="width:2.6%"></span></div></td></tr><tr><th scope='row'>提到另购或准备存储卡</th><td class="measure"><a class="pct" href="evidence.html#m8-1">0.3%</a><small>5/1,589</small><div class="bar" aria-hidden="true"><span style="width:0.3%"></span></div></td><td class="measure"><a class="pct" href="evidence.html#m8-2">0.8%</a><small>1/121</small><div class="bar" aria-hidden="true"><span style="width:0.8%"></span></div></td><td class="measure"><a class="pct" href="evidence.html#m8-3">0.3%</a><small>1/302</small><div class="bar" aria-hidden="true"><span style="width:0.3%"></span></div></td></tr></tbody></table></div>
+<p class="note">屏幕与构图包括机身屏等体验。百分比只代表当前样本被识别的提及，尤其不能作为发生故障的概率。</p>
+</section><nav class="pagination-nav" aria-label="翻页"><a rel="prev" href="report.html">上一页 · VOC 关键洞见</a><span class="page-position">2 / 5</span><a rel="next" href="audience.html">下一页 · 人群与场景</a></nav></div></main></body></html>

@@ -1,0 +1,128 @@
+{
+  "as_checked": "2026-11-30",
+  "prices": [
+    {
+      "id": "M1",
+      "product": "Pocket 3",
+      "size": "标准套装",
+      "price": 2399,
+      "band": "¥2,000–2,999",
+      "basis": "大疆中国官网对比区展示起价",
+      "url": "https://store.dji.com/cn/product/osmo-pocket-4-creator-combo?set_region=CN"
+    },
+    {
+      "id": "M2",
+      "product": "Pocket 4",
+      "size": "标准套装",
+      "price": 3199,
+      "band": "¥3,000–3,999",
+      "basis": "大疆中国官网套装展示价",
+      "url": "https://store.dji.com/cn/product/osmo-pocket-4-creator-combo?from=events-dji-osmo-pocket-series&set_region=CN"
+    },
+    {
+      "id": "M2",
+      "product": "Pocket 4",
+      "size": "全能套装",
+      "price": 4299,
+      "band": "¥4,000–4,999",
+      "basis": "大疆中国官网套装展示价",
+      "url": "https://store.dji.com/cn/product/osmo-pocket-4-creator-combo?from=events-dji-osmo-pocket-series&set_region=CN"
+    },
+    {
+      "id": "M3",
+      "product": "Luna Ultra",
+      "size": "星曜黑标准套餐",
+      "price": 3999,
+      "band": "¥3,000–3,999",
+      "basis": "影石中国官网页面显示折后价，划线价 ¥4,729",
+      "url": "https://store.insta360.com/cn/product/luna-series?c=6767"
+    },
+    {
+      "id": "M4",
+      "product": "Luna Ultra",
+      "size": "星曜黑续航套餐",
+      "price": 4558,
+      "band": "¥4,000–4,999",
+      "basis": "影石中国官网页面显示折后价，划线价 ¥5,268",
+      "url": "https://store.insta360.com/cn/product/luna-series?c=6822&from=double-eleven"
+    }
+  ],
+  "bands": {
+    "¥2,000–2,999": 1,
+    "¥3,000–3,999": 2,
+    "¥4,000–4,999": 2
+  },
+  "specs": [
+    [
+      "Pocket 3",
+      "1 英寸 CMOS，等效 20 mm，常规 4K 最高 60fps",
+      "三轴机械云台，2 英寸旋转屏，机身 179 g",
+      "无内置存储，需 microSD；可接 DJI Mic 2",
+      "S1"
+    ],
+    [
+      "Pocket 4",
+      "1 英寸堆栈式 CMOS；4K/240fps 限慢动作模式",
+      "三轴机械云台、旋转屏，新增实体按键和升级跟随",
+      "107 GB 可用内存，可扩展 microSD；支持连接两台 DJI 无线麦克风发射器",
+      "M2、S2"
+    ],
+    [
+      "Luna Ultra",
+      "1 英寸广角 + 1/1.3 英寸长焦，等效 20/60 mm，支持最高 8K/30fps",
+      "三轴云台、可拆 2 英寸屏，机身约 233–235 g",
+      "47 GB 可用内存，可扩展 microSD；支持用分离模块远程监看和收音",
+      "M3、S3"
+    ]
+  ],
+  "sources": [
+    {
+      "label": "M1 · Pocket 3 标准套装",
+      "url": "https://store.dji.com/cn/product/osmo-pocket-4-creator-combo?set_region=CN"
+    },
+    {
+      "label": "M2 · Pocket 4 标准套装",
+      "url": "https://store.dji.com/cn/product/osmo-pocket-4-creator-combo?from=events-dji-osmo-pocket-series&set_region=CN"
+    },
+    {
+      "label": "M2 · Pocket 4 全能套装",
+      "url": "https://store.dji.com/cn/product/osmo-pocket-4-creator-combo?from=events-dji-osmo-pocket-series&set_region=CN"
+    },
+    {
+      "label": "M3 · Luna Ultra 星曜黑标准套餐",
+      "url": "https://store.insta360.com/cn/product/luna-series?c=6767"
+    },
+    {
+      "label": "M4 · Luna Ultra 星曜黑续航套餐",
+      "url": "https://store.insta360.com/cn/product/luna-series?c=6822&from=double-eleven"
+    },
+    {
+      "label": "S1 · DJI Pocket 3 规格",
+      "url": "https://www.dji.com/osmo-pocket-3/specs"
+    },
+    {
+      "label": "S2 · DJI Pocket 4 快速攻略",
+      "url": "https://support.dji.com/help/content?customId=01700043653&lang=zh-CN&paperDocType=ARTICLE&re=CN&spaceId=17"
+    },
+    {
+      "label": "S3 · 影石 Luna Ultra 硬件规格",
+      "url": "https://onlinemanual.insta360.com/lunaultra/zh-cn/specs/hardware"
+    },
+    {
+      "label": "F1 · Pocket 3 · 停录与文件保全",
+      "url": "https://www.reddit.com/r/osmopocket/comments/17lfrvf/pocket_3_video_lost_when_overheating_indoor/"
+    },
+    {
+      "label": "F2 · Pocket 3 · 热感与是否影响拍摄",
+      "url": "https://www.reddit.com/r/osmopocket/comments/1vyqurs/op3_normal_operating_temperature/"
+    },
+    {
+      "label": "F3 · Pocket 4 · 工作现场快速上手",
+      "url": "https://www.reddit.com/r/osmopocket/comments/1t8zqsa/pocket_4_is_a_powerhouse_glad_i_didnt_wait_for/"
+    },
+    {
+      "label": "F4 · Luna Ultra · 远程监看与竖拍",
+      "url": "https://www.reddit.com/r/Insta360/comments/1v7iw9t/luna_ultra_detached_screen_makes_the_preview/"
+    }
+  ]
+}

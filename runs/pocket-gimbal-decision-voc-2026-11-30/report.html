@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>口袋云台相机 VOC 报告</title><style>
+:root{color-scheme:light;--ink:#172b27;--muted:#526863;--rule:#cedcd6;
+  --forest:#154f42;--soft:#eef5f0;--paper:#fff;--amber:#b97523}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f4;color:var(--ink);
+  font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--forest);text-underline-offset:.18em}
+a:focus-visible{outline:2px solid var(--forest);outline-offset:3px}
+.frame{max-width:1180px;margin:0 auto;padding:0 40px}
+header{background:#143d34;color:#fff;padding:62px 0 26px}
+header h1{max-width:940px;margin:0;font-size:clamp(30px,5vw,50px);line-height:1.25;font-weight:680}
+header p{max-width:880px;margin:16px 0 22px;color:#d1e7dd}
+nav{display:flex;flex-wrap:wrap;gap:8px 23px;font-size:14px}
+nav a{color:#e5f5ec}
+main{padding:30px 0 48px}
+section{margin:0 0 36px;scroll-margin-top:20px}
+h2{font-size:25px;line-height:1.3;margin:0 0 16px}
+h3{font-size:17px;line-height:1.45;margin:0 0 12px}
+p{margin:0 0 13px}
+ul{margin:0;padding-left:1.3em}
+li+li{margin-top:6px}
+.panel{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:22px}
+.panel+.panel{margin-top:12px}
+.notes{margin-top:18px;background:#fff8ed;border-color:#e8d6bc}
+.notes h3{color:#72471c}
+.bands{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:12px;margin-bottom:18px}
+.bands h3{margin-bottom:5px}
+.count{font-size:27px;font-weight:650;font-variant-numeric:tabular-nums}
+.count small,.meta{font-size:13px;font-weight:400;color:var(--muted)}
+.track{display:flex;height:7px;overflow:hidden;border-radius:9px;background:#e7eeea;margin:8px 0 5px}
+.track span:nth-child(1){background:#29715c}
+.track span:nth-child(2){background:#9daea6}
+.track span:nth-child(3){background:var(--amber)}
+.table-frame{overflow:auto;border:1px solid var(--rule);border-radius:12px;background:#fff}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:11px 13px;text-align:left;vertical-align:top;border-bottom:1px solid #e3ede7}
+th{background:var(--soft);font-weight:630;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#fafcfb}
+.detail+.detail{margin-top:18px}
+.detail h3{margin-bottom:8px}
+.ref-list{display:grid;gap:8px;padding:0;list-style:none;margin-top:13px}
+.ref-list li{background:var(--soft);border-left:3px solid #6b9987;padding:8px 11px;margin:0;overflow-wrap:anywhere}
+.ref-list .meta{display:block;margin-top:3px}
+.test{padding-top:9px;border-top:1px solid var(--rule);color:var(--forest)}
+.test strong{margin-right:10px}
+.files{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;padding:0}
+.files li{margin:0}
+@media(max-width:670px){.frame{padding:0 18px}header{padding-top:35px}main{padding-top:22px}
+  .panel{padding:15px}th,td{padding:8px 10px}}
+@media print{body{background:#fff;font-size:10pt}header{padding:10px 0;background:#fff;color:var(--ink)}
+  header p{color:var(--muted);margin-bottom:0}.frame{max-width:none;padding:0}nav{display:none}
+  .panel,.detail h3{break-inside:avoid}h2,h3{break-after:avoid}thead{display:table-header-group}
+  .table-frame{overflow:visible}th,td{padding:5px 6px}section{margin-bottom:20px}}
+
+header{padding:42px 0 25px}
+.hero{max-width:940px;margin:15px 0;color:#e8f4ef;font-size:18px}
+.frame{max-width:1100px}
+.main-decision{font-size:19px;line-height:1.65}
+.decisions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.decisions .panel{margin:0;align-self:stretch}
+.decision-type{font-weight:650;color:#216253;margin-bottom:7px}
+table.metric th:first-child{width:24%}
+table.metric th{min-width:150px}
+table.metric td:first-child{font-weight:600}
+.pct{font-size:19px;font-weight:650;text-decoration:none}
+.measure small{display:inline-block;margin-left:6px;color:#536760;white-space:nowrap}
+.bar{height:7px;background:#e8efe9;border-radius:9px;margin-top:5px}
+.bar span{display:block;height:100%;border-radius:9px;background:#32745e}
+.risk .bar span{background:#a7612d}
+.note{font-size:14px;color:#526863;margin-top:9px}
+.more{padding:10px 14px}
+details{background:white;border:1px solid #cedcd6;border-radius:12px;margin-bottom:14px;padding:13px}
+summary{cursor:pointer;font-weight:600}
+.metric-source{scroll-margin-top:15px}
+.metric-source ul{margin-top:12px}
+.metric-source li{overflow-wrap:anywhere}
+nav a[aria-current=page]{border-bottom:2px solid #b4e7d3;font-weight:700;text-decoration:none}
+.pagination-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:24px 0 6px;padding-top:14px;border-top:1px solid #cedcd6}
+.pagination-nav a{color:#154f42}
+.page-position{color:#526863;font-size:14px}
+@media print{.bar span{print-color-adjust:exact}.decisions{display:block}.decisions .panel{margin-bottom:10px}}
+</style></head>
+<body><header><div class="frame"><h1>口袋云台相机 VOC 报告</h1><p class="hero">淘系 2,012 条有效评价｜Pocket 3、Pocket 4、Luna Ultra｜2026-11-30</p><nav aria-label="报告目录"><a href="report.html" aria-current="page">VOC 关键洞见</a><a href="experience.html">产品体验</a><a href="audience.html">人群与场景</a><a href="market.html">价格与产品定义</a><a href="method.html">数据口径与证据</a></nav></div></header>
+<main><div class="frame">
+<section id="insights"><h2>VOC 关键洞见</h2>
+<p class="main-decision"><strong>标准版优先验证画质、便携与走拍稳定。</strong> 旅行与家庭作为首轮测试场景。素材交付单独验收，长焦与分离屏进入进阶验证。</p>
+<div class="decisions"><article class="panel"><div class="decision-type">品类基本功</div><h3>三款评价共同指向画质、便携和走拍稳定</h3><p>三款评价里，成像与色彩正向提及率都在 <a href="evidence.html#m1-3">44.7%（135/302）</a> 到 <a href="evidence.html#m1-1">59.4%（944/1,589）</a> 之间。便携和走拍稳定在三个型号都反复出现。</p><p><strong>产品指引</strong> 标准版优先验证轻量、走动防抖和直出。将单手快拍纳入旅行与带娃任务的实测，记录从取机到首段可用素材的时间，以及单手任务完成率。</p><ul class="ref-list"><li>「随时抓拍娃的瞬间，单手就能拍」<br><a href="../pocket-gimbal-category-voc-2026-11-30/evidence.html#pocket3-0571">Pocket 3 · 查看原文</a></li><li>「防抖拉满，不用后期大幅度防抖」<br><a href="../pocket-gimbal-category-voc-2026-11-30/evidence.html#pocket3-1878">Pocket 3 · 查看原文</a></li></ul></article><article class="panel"><div class="decision-type">使用风险</div><h3>拍摄或连接中断会影响素材交付</h3><p>Pocket 3 发热或烫手的负向提及为 <a href="evidence.html#m7-1">1.3%（21/1,589）</a>。另有云台限位导致中断和 Pocket 4 App 反复断联个案。严重后果值得优先复测，出现的频率在现有数据里无法估计。</p><p><strong>产品指引</strong> 分开验收首次开拍、连续录制、文件保全和手机导出。用同条件的 30 分钟与 60 分钟录制检查警告、停录、文件可读性和导出成功率。</p><ul class="ref-list"><li>「外出拍摄时云台频繁弹出限位提示，直接中断拍摄」<br><a href="../pocket-gimbal-category-voc-2026-11-30/evidence.html#pocket3-1399">Pocket 3 · 查看原文</a></li><li>「两分钟就要断联重新连接一次」<br><a href="../pocket-gimbal-category-voc-2026-11-30/evidence.html#pocket4-0110">Pocket 4 · 查看原文</a></li></ul></article><article class="panel"><div class="decision-type">进阶机会</div><h3>长焦和分离屏在特定任务里有价值</h3><p>Luna Ultra 的屏幕与构图正向提及是 <a href="evidence.html#m5-3">13.9%（42/302）</a>，其中 40 条来自同一商品。长焦与变焦是 <a href="evidence.html#m6-3">8.3%（25/302）</a>。两项统计都包含相关基础体验。可拆屏的具体价值来自远机位构图的原话。</p><p><strong>产品指引</strong> 分别对演唱会用户和单人创作者测试长焦与远程监看。用共同任务和套装总价验证愿付溢价，再决定保留哪项能力。</p><ul class="ref-list"><li>「解决了出门拍照需要反复和拍摄者确认取景问题」<br><a href="../pocket-gimbal-category-voc-2026-11-30/evidence.html#luna-ultra-0217">Luna Ultra · 查看原文</a></li><li>「主摄切长焦会闪断」<br><a href="../pocket-gimbal-category-voc-2026-11-30/evidence.html#luna-ultra-0286">Luna Ultra · 查看原文</a></li></ul></article></div></section><nav class="pagination-nav" aria-label="翻页"><span></span><span class="page-position">1 / 5</span><a rel="next" href="experience.html">下一页 · 产品体验</a></nav></div></main></body></html>

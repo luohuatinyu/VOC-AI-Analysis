@@ -1,0 +1,20 @@
+{
+  "release_status": "conditional",
+  "findings": [
+    "主键、评价状态、原话及主题引用通过程序校验。每个指标按对应商品全部有效评价去重计算。",
+    "未进行独立人审或用户盲标。提及率仅适用于本次商品采样范围。",
+    "链接模式按商品页分组。一页有多个机型或套装时，应先核对规格再用于机型比较。",
+    "离线复用了此前已经形成的筛查、证据和标签。",
+    "商品规格或价格仅覆盖可确认公开字段，缺失项保留未知。"
+  ],
+  "checked_before_report": true,
+  "batch_errors": [],
+  "checks": {
+    "prepared": 2619,
+    "observations": 4949,
+    "themes": 96,
+    "joined_quote_spans": 4949,
+    "metrics": 182
+  },
+  "blind_review_candidates": 35
+}

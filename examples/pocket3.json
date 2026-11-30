@@ -1,0 +1,143 @@
+{
+  "coverage": [
+    "采集与语义标注由本次 Codex 联网完成，本地程序复算并生成报告。原文为可回查的短摘录。",
+    "Best Buy 单 SKU 6560933。采集页面显示 833 条评论、第一页按相关性排序。本轮从第一页选 4 条有具体信息的评论。833 是页面展示量。",
+    "论坛以长录发热为目的搜索，保留来自 4 个帖子的 5 条发言。此样本用于比较症状、条件与后果。",
+    "主题分母是同来源内有实质标签的去重样本条数。目前同义主题由分析者归并。涉及产品机会的假设来自探索样本。"
+  ],
+  "references": [
+    {
+      "title": "DJI 官方规格",
+      "url": "https://www.dji.com/osmo-pocket-3/specs",
+      "detail": "179 g、1 英寸 CMOS，支持常规 4K 最高 60fps。官方 166 分钟续航使用 1080p/24fps、25°C、关闭 Wi-Fi 和屏幕的条件。"
+    },
+    {
+      "title": "Best Buy 单品评价页",
+      "url": "https://www.bestbuy.com/site/reviews/dji-osmo-pocket-3-3-axis-stabilized-4k-handheld-camera-with-rotatable-touchscreen-gray/6560933",
+      "detail": "本次页面展示标准版 USD 439，单一商品单次价格观察。"
+    }
+  ],
+  "hypotheses": [
+    "候选场景是需要边走边拍的创作者与工作用户。优先验证便携、稳定和取出到开录时间。房产走拍目前仅观察到一个案例。",
+    "对会议、访谈等不可重拍的连续录制，建议把持续录制能力和异常停机后的文件保全写成两项待实测要求。按分辨率、帧率、跟踪、环境温度、气流和供电分组复现。"
+  ],
+  "reviews": [
+    {
+      "source": "Best Buy",
+      "url": "https://www.bestbuy.com/site/reviews/dji-osmo-pocket-3-3-axis-stabilized-4k-handheld-camera-with-rotatable-touchscreen-gray/6560933",
+      "text": "to film property walkthroughs for work",
+      "labels": [
+        {
+          "kind": "场景",
+          "theme": "房产走拍",
+          "quote": "to film property walkthroughs for work",
+          "detail": "记录实际工作用途。"
+        }
+      ]
+    },
+    {
+      "source": "Best Buy",
+      "url": "https://www.bestbuy.com/site/reviews/dji-osmo-pocket-3-3-axis-stabilized-4k-handheld-camera-with-rotatable-touchscreen-gray/6560933",
+      "text": "much more likely to actually capture something",
+      "labels": [
+        {
+          "kind": "好评",
+          "theme": "降低随手拍门槛",
+          "quote": "much more likely to actually capture something",
+          "detail": "同一条评论把原因归于准备步骤少、取出后能快速录制。"
+        }
+      ]
+    },
+    {
+      "source": "Best Buy",
+      "url": "https://www.bestbuy.com/site/reviews/dji-osmo-pocket-3-3-axis-stabilized-4k-handheld-camera-with-rotatable-touchscreen-gray/6560933",
+      "text": "the stabilization is top-tier",
+      "labels": [
+        {
+          "kind": "好评",
+          "theme": "移动拍摄防抖",
+          "quote": "the stabilization is top-tier",
+          "detail": "该评论描述边走边拍时画面保持平滑。"
+        }
+      ]
+    },
+    {
+      "source": "Best Buy",
+      "url": "https://www.bestbuy.com/site/reviews/dji-osmo-pocket-3-3-axis-stabilized-4k-handheld-camera-with-rotatable-touchscreen-gray/6560933",
+      "text": "even in low-light conditions",
+      "labels": [
+        {
+          "kind": "好评",
+          "theme": "低光画质",
+          "quote": "even in low-light conditions",
+          "detail": "该评论称暗光下仍可得到清晰细节。"
+        }
+      ]
+    },
+    {
+      "source": "Reddit",
+      "url": "https://www.reddit.com/r/osmopocket/comments/17lfrvf/pocket_3_video_lost_when_overheating_indoor/",
+      "text": "after 13 minutes it shut off again, this time the video was lost",
+      "labels": [
+        {
+          "kind": "痛点",
+          "theme": "长录中断并报告素材丢失",
+          "quote": "after 13 minutes it shut off again, this time the video was lost",
+          "detail": "同帖记录室内、4K30、开启跟踪。首次约 33 分钟停机，重启后约 13 分钟再次停机。"
+        }
+      ]
+    },
+    {
+      "source": "Reddit",
+      "url": "https://www.reddit.com/r/osmopocket/comments/1vyqurs/op3_normal_operating_temperature/",
+      "text": "recording has never stopped",
+      "labels": [
+        {
+          "kind": "关注",
+          "theme": "机身发热但录制未中断",
+          "quote": "recording has never stopped",
+          "detail": "同帖描述约 30–35°C 环境下云台附近摸起来偏热。"
+        }
+      ]
+    },
+    {
+      "source": "Reddit",
+      "url": "https://www.reddit.com/r/osmopocket/comments/1g624s4",
+      "text": "Within 24 to 30min mine stops recording @ 4k60 and throws an overheat warning.",
+      "labels": [
+        {
+          "kind": "痛点",
+          "theme": "长录中断并触发过热警告",
+          "quote": "Within 24 to 30min mine stops recording @ 4k60 and throws an overheat warning.",
+          "detail": "评论者报告约 24–30 分钟。"
+        }
+      ]
+    },
+    {
+      "source": "Reddit",
+      "url": "https://www.reddit.com/r/osmopocket/comments/1k4s5rr/does_the_osmo_gets_hot_while_shooting_4k/",
+      "text": "Mine will stop recording after approx. 40 min of recording at 4K.",
+      "labels": [
+        {
+          "kind": "痛点",
+          "theme": "长录中断",
+          "quote": "Mine will stop recording after approx. 40 min of recording at 4K.",
+          "detail": "同一评论称冷却后可以恢复。"
+        }
+      ]
+    },
+    {
+      "source": "Reddit",
+      "url": "https://www.reddit.com/r/osmopocket/comments/1k4s5rr/does_the_osmo_gets_hot_while_shooting_4k/",
+      "text": "Close to 200Gb filmed with no shutoffs.",
+      "labels": [
+        {
+          "kind": "关注",
+          "theme": "长录未中断",
+          "quote": "Close to 200Gb filmed with no shutoffs.",
+          "detail": "同帖另一评论者称在约 85°F 的户外车顶拍摄数小时。"
+        }
+      ]
+    }
+  ]
+}
