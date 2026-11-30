@@ -4,7 +4,7 @@
 
 ## Credentials and review data
 
-- Store Qovia credentials in a local `.env` or shell environment. Supply model credentials via environment variables.
+- Store Qovia and model credentials in a local `.env` or shell environment.
 - Treat generated reports, snapshots, and debug output as review data. Review their contents before sharing and remove secrets and any personal data that the recipient does not need.
 - With model analysis enabled, selected review text and related context are sent to the configured provider. Check that this use is appropriate for the data being analyzed.
 
