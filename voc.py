@@ -13,9 +13,14 @@ from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 
-def fetch(url, payload=None, headers=None):
-    request = Request(url, data=payload, headers={"User-Agent": "VOC-Research/0.1", **(headers or {})})
-    with urlopen(request, timeout=15) as response:
+def fetch(url, payload=None, headers=None, *, timeout=15):
+    request = Request(url, data=payload, headers={"User-Agent": "VOC-Research/0.1"})
+    for name, value in (headers or {}).items():
+        if name.lower() == "authorization":
+            request.add_unredirected_header(name, value)
+        else:
+            request.add_header(name, value)
+    with urlopen(request, timeout=timeout) as response:
         return response.read().decode("utf-8", errors="replace")
 
 

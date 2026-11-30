@@ -129,16 +129,19 @@ def collect(key, url, product, pages_limit, skip_default_reviews=True, prior=Non
                 captured_at=datetime.now(timezone.utc).isoformat(), reviews=reviews)
 
 
-def configured_key():
-    key = os.getenv("QOVIA_KEY", "").strip()
+def configured_value(name):
+    value = os.getenv(name, "").strip()
     env_file = Path(__file__).with_name(".env")
-    if not key and env_file.is_file():
-        for line in env_file.read_text(encoding="utf-8").splitlines():
-            name, _, value = line.partition("=")
-            if name.strip() == "QOVIA_KEY":
-                key = value.strip().strip("'\"")
-                break
-    return key
+    if not value and env_file.is_file():
+        for line in env_file.read_text(encoding="utf-8-sig").splitlines():
+            field, separator, candidate = line.partition("=")
+            if separator and field.strip() == name:
+                return candidate.strip().strip("'\"")
+    return value
+
+
+def configured_key():
+    return configured_value("QOVIA_KEY")
 
 
 def main():
