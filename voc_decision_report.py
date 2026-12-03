@@ -84,6 +84,7 @@ def write_page(path, title, lead, nav, body, active=None):
     for label, url in nav:
         current = ' aria-current="page"' if url == active else ""
         links.append(f'<a href="{esc(url)}"{current}>{esc(label)}</a>')
+    links.append('<a href="https://github.com/luohuatinyu/VOC-AI-Analysis">返回 GitHub 项目</a>')
     path.write_text(f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><style>{CSS}{EXTRA_CSS}</style></head>
